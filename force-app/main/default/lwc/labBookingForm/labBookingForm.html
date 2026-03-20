@@ -1,0 +1,139 @@
+<template>
+  <div class="booking-form-container">
+    <div class="form-header">
+      <div class="slds-text-align_center">
+            <h1 class="slds-text-heading_large"><strong> New Lab Booking </strong></h1>
+        </div>
+      <!--<h2>New Lab Booking</h2> -->
+      <!-- Step Indicator -->
+       <!--<div class="step-indicator">
+        <template for:each={steps} for:item="s">
+          <div key={s.num} class={s.cssClass}>
+            <span class="step-circle">{s.num}</span>
+            <span class="step-label">{s.label}</span>
+          </div>
+        </template>
+      </div>-->
+    </div> 
+    <br>
+    
+
+    <!-- Step 1: Select Lab and Class -->
+    <template if:true={isStep1}>
+      <div class="form-body">
+        <h3>Step 1 — Select Lab & Class</h3>
+        <br>
+        <lightning-combobox label="Laboratory" value={selectedLab}
+          options={labOptions} onchange={handleLabChange} required>
+        </lightning-combobox>
+        <lightning-combobox label="Branch" value={selectedClass}
+          options={classOptions} onchange={handleClassChange} required>
+        </lightning-combobox>
+        <div class="form-actions">
+          <lightning-button label="Next" variant="brand"
+            onclick={goToStep2} disabled={step1Invalid}>
+          </lightning-button>
+        </div>
+      </div>
+    </template>
+
+    <!-- Step 2: Date, Time and Subject -->
+    <template if:true={isStep2}>
+      <div class="form-body">
+        <h3>Step 2 — Date, Time & Details</h3><br>
+        <lightning-input type="date" label="Booking Date"
+          value={bookingDate} onchange={handleDateChange} min={maxDate} required>
+        </lightning-input>
+        <lightning-combobox type="time" label="Start Time" data-id="startTime"
+          value={startTime} options={timeStartOptions}
+          onchange={handleStartTimeChange} required>
+        </lightning-combobox>
+        <lightning-combobox type="time" label="End Time" data-id="endTime"
+          value={endTime} options={timeEndOptions} onchange={handleEndTimeChange} required>
+        </lightning-combobox>
+        <lightning-input label="Subject" value={subject}
+          onchange={handleSubjectChange} required>
+        </lightning-input>
+        <lightning-combobox label="Faculty Name" value={selectedFaculty}
+         options={facultyOptions} onchange={handleFacultyChange} required>
+        </lightning-combobox>
+        <lightning-combobox label="Booking Type" value={bookingType}
+          options={bookingTypeOptions} onchange={handleBookingTypeChange}>
+        </lightning-combobox>
+        <lightning-input type="email" label="Email Address" value={email}
+          onchange={handleEmailChange} required>
+        </lightning-input>
+        <!-- Check Availability Button -->
+        <div class="form-actions">
+          <lightning-button label="Back" onclick={goToStep1} class="slds-m-right_small"></lightning-button>
+          <lightning-button label="Check Availability" variant="neutral"
+            onclick={checkAvailability} disabled={step2Invalid}>
+          </lightning-button>
+        </div>
+        <br>
+        <!-- Clash Result Banner -->
+        <template if:true={clashChecked}>
+          <template if:true={hasClash}>
+            <div class="clash-banner clash-error">
+              <span><Strong>&#9888; CLASH DETECTED: {clashMessage}</Strong></span>
+            </div>
+          </template>
+          <template if:false={hasClash}>
+            <div class="clash-banner clash-ok">
+              <span><Strong>&#10003; Slot is available! Proceed to confirm.</Strong></span>
+            </div>
+          </template>
+        </template>
+        <br>
+        <template if:true={slotAvailable}>
+          <div class="form-actions">
+            <lightning-button label="Next — Review" variant="brand"
+              onclick={goToStep3}>
+            </lightning-button>
+          </div>
+        </template>
+      </div>
+    </template>
+<!-- Step 3: Review and Confirm -->
+    <template if:true={isStep3}>
+      <div class="form-body">
+        <h3>Step 3 — Review & Confirm</h3><br>
+        <div class="review-table">
+          <div class="review-row"><span class="review-label"><Strong>Lab: </Strong></span>
+            <span class="review-value">{selectedLabName}</span></div>
+          <div class="review-row"><span class="review-label"><Strong>Class: </Strong></span>
+            <span class="review-value">{selectedClassName}</span></div>
+          <div class="review-row"><span class="review-label"><Strong>Date: </Strong></span>
+            <span class="review-value">{bookingDate}</span></div>
+          <div class="review-row"><span class="review-label"><Strong>Time: </Strong></span>
+            <span class="review-value">{startTime} — {endTime}</span></div>
+          <div class="review-row"><span class="review-label"><Strong>Subject: </Strong></span>
+            <span class="review-value">{subject}</span></div>
+          <div class="review-row"><span class="review-label"><Strong>Faculty: </Strong></span>
+            <span class="review-value">{facultyName}</span></div>
+          <div class="review-row"><span class="review-label"><Strong>Type: </Strong></span>
+            <span class="review-value">{bookingType}</span></div>
+            <div class="review-row"><span class="review-label"><Strong>Email: </Strong></span>
+            <span class="review-value">{email}</span></div>
+        </div>
+        <br>
+        <template if:true={isSaving}>
+          <lightning-spinner alternative-text="Saving..." size="small">
+          </lightning-spinner>
+        </template>
+        <div class="form-actions">
+          <lightning-button label="Back" onclick={goToStep2} class="slds-m-right_small"></lightning-button>
+          <lightning-button label="Confirm Booking" variant="success"
+            onclick={confirmBooking} disabled={isSaving}>
+          </lightning-button>
+        </div>
+        <br>
+        <template if:true={localToastMessage}>
+  <div class={toastClass}>
+    <Strong>{localToastMessage}</Strong>
+  </div>
+  </template>
+      </div>
+    </template>
+  </div>
+</template>

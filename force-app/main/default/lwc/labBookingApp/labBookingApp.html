@@ -1,0 +1,27 @@
+<template>
+
+    <div class="booking-form-container">
+
+        <h2>New Lab Booking</h2>
+
+        <!-- LAB DROPDOWN -->
+        <lightning-combobox
+            label="Laboratory"
+            value={selectedLab}
+            options={labOptions}
+            onchange={handleLabChange}
+            required>
+        </lightning-combobox>
+
+        <!-- BRANCH DROPDOWN -->
+        <lightning-combobox
+            label="Branch"
+            value={selectedClass}
+            options={classOptions}
+            onchange={handleClassChange}
+            required>
+        </lightning-combobox>
+
+    </div>
+
+</template>

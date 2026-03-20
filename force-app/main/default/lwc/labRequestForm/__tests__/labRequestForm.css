@@ -1,0 +1,92 @@
+:host{
+    display:block;
+}
+
+/* Page container */
+.container{
+    display:flex;
+    justify-content:center;
+    padding:40px;
+}
+
+/* Form card */
+.form-box{
+    width:500px;
+    background:#ffffff;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+/* Title */
+.title{
+    text-align:center;
+    font-size:24px;
+    color:#2e7d32;
+    margin-bottom:20px;
+}
+
+/* Fields */
+.field{
+    margin-bottom:15px;
+    display:flex;
+    flex-direction:column;
+}
+
+/* Labels */
+.field label{
+    font-weight:600;
+    margin-bottom:5px;
+}
+
+/* Inputs */
+.field input,
+.field select,
+.field textarea{
+    width:100%;
+    padding:8px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:14px;
+}
+
+/* Textarea */
+.field textarea{
+    min-height:80px;
+}
+
+/* Submit button */
+.submit-btn{
+    width:100%;
+    background:#2e7d32;
+    color:white;
+    border:none;
+    padding:10px;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.submit-btn:hover{
+    background:#1b5e20;
+}
+
+/* Popup */
+.popup{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.popup-box{
+    background:rgb(145, 22, 212);
+    padding:30px;
+    border-radius:8px;
+    text-align:center;
+}

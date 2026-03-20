@@ -1,0 +1,121 @@
+<template>
+    <div class="container">
+
+        <h2 class="title">Lab Booking Request</h2>
+
+        <div class="form-box">
+
+            <!-- Staff Name -->
+            <div class="field">
+                <label>Staff Name</label>
+                <input type="text" data-field="staffName" onchange={handleChange}/>
+            </div>
+
+            <!-- Department -->
+            <div class="field">
+                <label>Department Name</label>
+                <select data-field="deptName" onchange={handleChange}>
+                    <option value="">Select Department</option>
+
+                    <option value="Civil Engineering">Civil Engineering</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                    <option value="Electronics and Communication Engineering (ECE)">Electronics and Communication Engineering (ECE)</option>
+                    <option value="Computer Science and Engineering (CSE)">Computer Science and Engineering (CSE)</option>
+                    <option value="Electrical and Electronics Engineering (EEE)">Electrical and Electronics Engineering (EEE)</option>
+                    <option value="Electronics and Instrumentation Engineering (EIE)">Electronics and Instrumentation Engineering (EIE)</option>
+                    <option value="Mechatronics Engineering">Mechatronics Engineering</option>
+                    <option value="Automobile Engineering">Automobile Engineering</option>
+                    <option value="Computer Science and Design (CSD)">Computer Science and Design (CSD)</option>
+                    <option value="Information Technology (IT)">Information Technology (IT)</option>
+                    <option value="Chemical Engineering">Chemical Engineering</option>
+                    <option value="Food Technology">Food Technology</option>
+                    <option value="Artificial Intelligence and Data Science (AI & DS)">Artificial Intelligence and Data Science (AI & DS)</option>
+                    <option value="Artificial Intelligence and Machine Learning (AI & ML)">Artificial Intelligence and Machine Learning (AI & ML)</option>
+
+                    <option value="Master of Business Administration (MBA)">Master of Business Administration (MBA)</option>
+                    <option value="Master of Computer Applications (MCA)">Master of Computer Applications (MCA)</option>
+                    <option value="Computer Technology / Software Engineering (M.Sc.)">Computer Technology / Software Engineering (M.Sc.)</option>
+
+                    <option value="Basic Sciences (Mathematics, Physics, Chemistry, English)">Basic Sciences (Mathematics, Physics, Chemistry, English)</option>
+                </select>
+            </div>
+
+            <!-- Lab Name -->
+            <div class="field">
+                <label>Lab Name</label>
+                <select data-field="labName" onchange={handleChange}>
+                    <option value="">Select Lab</option>
+                    <option value="CC1">CC1</option>
+                    <option value="CC2">CC2</option>
+                    <option value="CTS">CTS</option>
+                </select>
+            </div>
+
+            <!-- Purpose -->
+            <div class="field">
+                <label>Purpose</label>
+                <textarea data-field="purpose" onchange={handleChange}></textarea>
+            </div>
+
+            <!-- Booking Date -->
+            <div class="field">
+                <label>Booking Date</label>
+                <input type="date" data-field="bookingDate" onchange={handleChange}/>
+            </div>
+
+            <!-- Start Time -->
+            <div class="field">
+                <label>Start Time</label>
+                <select data-field="startTime" onchange={handleChange}>
+                    <option value="">Select Start Time</option>
+                    <option value="08:00 AM">08:00 AM</option>
+                    <option value="09:00 AM">09:00 AM</option>
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="11:00 AM">11:00 AM</option>
+                    <option value="12:00 PM">12:00 PM</option>
+                    <option value="01:00 PM">01:00 PM</option>
+                    <option value="02:00 PM">02:00 PM</option>
+                    <option value="03:00 PM">03:00 PM</option>
+                    <option value="04:00 PM">04:00 PM</option>
+                    <option value="05:00 PM">05:00 PM</option>
+                </select>
+            </div>
+
+            <!-- End Time -->
+            <div class="field">
+                <label>End Time</label>
+                <select data-field="endTime" onchange={handleChange}>
+                    <option value="">Select End Time</option>
+                    <option value="09:00 AM">09:00 AM</option>
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="11:00 AM">11:00 AM</option>
+                    <option value="12:00 PM">12:00 PM</option>
+                    <option value="01:00 PM">01:00 PM</option>
+                    <option value="02:00 PM">02:00 PM</option>
+                    <option value="03:00 PM">03:00 PM</option>
+                    <option value="04:00 PM">04:00 PM</option>
+                    <option value="05:00 PM">05:00 PM</option>
+                    <option value="06:00 PM">06:00 PM</option>
+                </select>
+            </div>
+
+            <!-- Submit -->
+            <button class="submit-btn" onclick={handleSubmit}>
+                Submit Booking
+            </button>
+
+        </div>
+
+        <!-- Popup -->
+        <template if:true={showPopup}>
+            <div class="popup">
+                <div class="popup-box">
+                    <h3>Success</h3>
+                    <p>The lab booking form submitted successfully</p>
+                    <button onclick={closePopup}>OK</button>
+                </div>
+            </div>
+        </template>
+
+    </div>
+</template>

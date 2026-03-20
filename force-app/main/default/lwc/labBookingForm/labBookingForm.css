@@ -1,0 +1,106 @@
+/* Background - darker for contrast */
+:host {
+    display: block;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    padding: 20px;
+}
+
+/* Main Container */
+.booking-form-container {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 18px;
+
+    /* Stronger glass */
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Title */
+.form-header h1 {
+    color: #ffffff;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Step Title */
+h3 {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Review Card (FIXED VISIBILITY) */
+.review-table {
+    background: rgba(0, 0, 0, 0.35); /* DARK background */
+    border-radius: 12px;
+    padding: 18px;
+    backdrop-filter: blur(10px);
+}
+
+/* Rows */
+.review-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Labels */
+.review-label {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Values */
+.review-value {
+    color: #f8f9fa;
+    font-weight: 500;
+}
+
+/* Remove last border */
+.review-row:last-child {
+    border-bottom: none;
+}
+
+/* Buttons */
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+/* Success Toast (FIXED) */
+.toast-success {
+    background: linear-gradient(135deg, #28a745, #218838);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin-top: 15px;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* Error Toast */
+.toast-error {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+    color: white;
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin-top: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Inputs spacing */
+lightning-input,
+lightning-combobox {
+    margin-bottom: 16px;
+}

@@ -1,0 +1,1 @@
+DailyBookingCompletion.scheduleDaily();

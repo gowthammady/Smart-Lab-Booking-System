@@ -1,0 +1,87 @@
+<template>
+  <div class="schedule-container">
+    <div class="schedule-header">
+      <h2>Weekly Schedule View</h2>
+      <!-- Week Navigation -->
+      <div class="week-nav">
+        <lightning-button-icon icon-name="utility:chevronleft"
+onclick={prevWeek} alternative-text="Previous Week">
+        </lightning-button-icon>
+        <span class="week-label">{weekLabel}</span>
+        <lightning-button-icon icon-name="utility:chevronright"
+          onclick={nextWeek} alternative-text="Next Week">
+        </lightning-button-icon>
+        <lightning-button label="Today" variant="neutral"
+          onclick={goToThisWeek}>
+        </lightning-button>
+      </div>
+    </div>
+
+    <!-- Class Filter Tabs -->
+    <div class="class-tabs">
+      <template for:each={classFilters} for:item="cf">
+        <button key={cf.value} class={cf.cssClass}
+          data-value={cf.value} onclick={handleClassFilter}>
+          {cf.label}
+        </button>
+      </template>
+    </div>
+
+    <!-- Weekly Grid -->
+    <template if:true={isLoading}>
+      <lightning-spinner alternative-text="Loading schedule..." size="medium">
+      </lightning-spinner>
+    </template>
+
+    <template if:false={isLoading}>
+      <div class="week-grid">
+        <!-- Header Row -->
+        <div class="grid-header-row">
+          <div class="grid-cell grid-label">Lab</div>
+          <template for:each={weekDays} for:item="day">
+            <div key={day.date} class="grid-cell grid-day-header">
+              <span class="day-name">{day.name}</span>
+              <span class="day-date">{day.date}</span>
+            </div>
+          </template>
+        </div>
+        <!-- Lab Rows -->
+        <template for:each={labRows} for:item="row">
+          <div key={row.labId} class="grid-row">
+            <div class="grid-cell grid-label">{row.labName}</div>
+            <template for:each={row.dayCells} for:item="cell">
+              <div key={cell.date} class="grid-cell grid-booking-cell">
+                <template for:each={cell.bookings} for:item="b">
+                  <div key={b.Id} class="booking-chip">
+                    <span class="chip-time">{b.Start_Time__c}</span>
+                    <span class="chip-class">{b.Class__r.Name}</span>
+                    <span class="chip-subj">{b.Subject__c}</span>
+                  </div>
+                </template>
+              </div>
+            </template>
+          </div>
+        </template>
+      </div>
+    </template>
+
+    <!-- Booking List Below Grid -->
+    <div class="section-card">
+      <h3>Bookings This Week</h3>
+      <template if:true={hasFilteredBookings}>
+        <template for:each={filteredBookings} for:item="b">
+          <div key={b.Id} class="schedule-list-item">
+            <span class="sli-date">{b.Booking_Date__c}</span>
+            <span class="sli-time">{b.Start_Time__c} — {b.End_Time__c}</span>
+            <span class="sli-lab">{b.Lab__r.Name}</span>
+            <span class="sli-class">{b.Class__r.Name}</span>
+            <span class="sli-subj">{b.Subject__c}</span>
+          </div>
+        </template>
+      </template>
+      <template if:false={hasFilteredBookings}>
+        <p class="empty-state">No bookings found for the selected class this week.</p>
+      </template>
+    </div>
+  </div>
+</template>

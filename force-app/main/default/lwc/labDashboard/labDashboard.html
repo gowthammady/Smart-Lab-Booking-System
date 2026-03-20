@@ -1,0 +1,77 @@
+<template>
+  <div class="dashboard-container">
+    <h2 class="dashboard-title">Lab Booking Dashboard</h2>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-number">{todayCount}</div>
+        <div class="stat-label">Today's Sessions</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{weekCount}</div>
+        <div class="stat-label">This Week</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{totalLabs}</div>
+        <div class="stat-label">Active Labs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">{utilizationPct}%</div>
+        <div class="stat-label">Avg Utilization</div>
+      </div>
+    </div>
+
+    <!-- Today's Timeline -->
+    <div class="section-card">
+      <h3>Today's Timeline</h3>
+      <template if:true={hasTodayBookings}>
+        <template for:each={todayBookings} for:item="booking">
+          <div key={booking.Id} class="timeline-item">
+            <span class="timeline-time">
+              {booking.Start_Time__c} — {booking.End_Time__c}
+            </span>
+            <span class="timeline-lab">{booking.Lab__r.Name}</span>
+            <span class="timeline-class">{booking.Class__r.Name}</span>
+            <span class="timeline-subject">{booking.Subject__c}</span>
+            <span class={booking.statusClass}>{booking.Status__c}</span>
+          </div>
+        </template>
+      </template>
+      <template if:false={hasTodayBookings}>
+        <p class="empty-state">No bookings scheduled for today.</p>
+      </template>
+    </div>
+
+    <!-- Lab Utilization -->
+    <div class="section-card">
+      <h3>Lab Utilization (This Week)</h3>
+      <template for:each={labUtilization} for:item="lab">
+        <div key={lab.Id} class="utilization-row">
+          <span class="util-name">{lab.Name}</span>
+          <div class="util-bar-bg">
+<span class={lab.statusClass}>{lab.Status__c}</span>          </div>
+          <span class="util-pct">{lab.pct}%</span>
+        </div>
+      </template>
+    </div>
+
+    <!-- Upcoming Bookings -->
+    <div class="section-card">
+      <h3>Upcoming Bookings (Next 7 Days)</h3>
+      <template if:true={hasUpcoming}>
+        <template for:each={upcomingBookings} for:item="b">
+          <div key={b.Id} class="upcoming-item">
+            <span class="upcoming-date">{b.Booking_Date__c}</span>
+            <span class="upcoming-lab">{b.Lab__r.Name}</span>
+            <span class="upcoming-class">{b.Class__r.Name}</span>
+            <span class="upcoming-subj">{b.Subject__c}</span>
+          </div>
+        </template>
+      </template>
+      <template if:false={hasUpcoming}>
+        <p class="empty-state">No upcoming bookings in the next 7 days.</p>
+      </template>
+    </div>
+  </div>
+</template>
